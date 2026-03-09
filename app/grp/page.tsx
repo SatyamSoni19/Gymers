@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Users, ArrowLeft, Loader2, LogIn, Settings, X, CreditCard } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/client';
 import { getCurrentUser, onAuthStateChange } from '@/lib/auth';
 import { getGrpMembers, joinGrp, getProfile, getUserPrograms, GrpMember, Profile, UserProgram } from '@/lib/db';
 import { ImageZoomModal } from '@/components/ImageZoomModal';

@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { MessageSquare, Star, Send, Loader2, CheckCircle, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/client';
 import { getCurrentUser } from '@/lib/auth';
 
 export default function FeedbackPage() {
@@ -144,8 +144,8 @@ export default function FeedbackPage() {
                                     >
                                         <Star
                                             className={`w-10 h-10 transition-colors ${star <= (hoveredRating || rating)
-                                                    ? 'fill-yellow-500 text-yellow-500'
-                                                    : 'text-neutral-600'
+                                                ? 'fill-yellow-500 text-yellow-500'
+                                                : 'text-neutral-600'
                                                 }`}
                                         />
                                     </button>
@@ -165,8 +165,8 @@ export default function FeedbackPage() {
                                         type="button"
                                         onClick={() => setCategory(cat.value)}
                                         className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${category === cat.value
-                                                ? 'bg-red-600 text-white'
-                                                : 'bg-neutral-800 text-neutral-400 hover:text-white'
+                                            ? 'bg-red-600 text-white'
+                                            : 'bg-neutral-800 text-neutral-400 hover:text-white'
                                             }`}
                                     >
                                         {cat.label}
